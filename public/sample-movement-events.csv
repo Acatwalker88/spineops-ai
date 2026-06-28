@@ -1,0 +1,6 @@
+timestamp,asset_id,from_zone,to_zone,duration_min,status
+2026-06-27T08:10:00,FORK-01,Receiving,Storage,12,completed
+2026-06-27T08:25:00,FORK-03,Storage,Picking,29,delayed
+2026-06-27T08:50:00,FORK-02,Picking,Packing,44,delayed
+2026-06-27T09:15:00,FORK-04,Picking,Packing,47,delayed
+2026-06-27T09:45:00,FORK-01,Packing,Shipping,16,completed

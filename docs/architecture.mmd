@@ -1,0 +1,9 @@
+flowchart LR
+  U[Warehouse Operations Manager] --> V[Vercel Frontend\nNext.js App Router]
+  V --> API[Next.js API Routes\nIngestion + Insight Engine]
+  API --> VAL[CSV Validation\nZod + Domain Rules]
+  VAL --> DB[(Amazon Aurora PostgreSQL\nFacilities, Zones, Assets, Movement Events)]
+  DB --> ENGINE[Bottleneck + ROI Engine]
+  ENGINE --> DB2[(Generated Insights\nBottleneck + ROI Tables)]
+  DB2 --> DASH[Dashboard + Digital Twin + ROI Screens]
+  DASH --> U

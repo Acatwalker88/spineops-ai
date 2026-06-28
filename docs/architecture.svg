@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="720" viewBox="0 0 1320 720">
+  <rect width="1320" height="720" fill="#f8fafc"/>
+  <text x="60" y="70" font-family="Arial" font-size="34" font-weight="800" fill="#0f172a">SpineOps AI Architecture</text>
+  <text x="60" y="105" font-family="Arial" font-size="16" fill="#475569">Vercel frontend + Next.js API routes + Amazon Aurora PostgreSQL operational system of record</text>
+
+  <g font-family="Arial" font-size="15" fill="#0f172a">
+    <rect x="60" y="180" width="210" height="100" rx="22" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="90" y="220" font-weight="800">Operations Manager</text>
+    <text x="90" y="248" fill="#64748b">Uses dashboard and</text>
+    <text x="90" y="270" fill="#64748b">uploads movement CSV</text>
+
+    <rect x="340" y="160" width="230" height="140" rx="24" fill="#0f172a" stroke="#0f172a"/>
+    <text x="380" y="205" font-weight="800" fill="#ffffff">Vercel Frontend</text>
+    <text x="380" y="235" fill="#cbd5e1">Next.js App Router</text>
+    <text x="380" y="260" fill="#cbd5e1">Dashboard, twin, ROI</text>
+
+    <rect x="650" y="160" width="230" height="140" rx="24" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="690" y="205" font-weight="800">Next.js API Routes</text>
+    <text x="690" y="235" fill="#64748b">CSV validation</text>
+    <text x="690" y="260" fill="#64748b">Insight generation</text>
+
+    <rect x="970" y="150" width="260" height="160" rx="28" fill="#eef6ff" stroke="#2563eb"/>
+    <text x="1010" y="195" font-weight="800" fill="#1d4ed8">Aurora PostgreSQL</text>
+    <text x="1010" y="225" fill="#334155">facilities, zones, assets</text>
+    <text x="1010" y="250" fill="#334155">movement_events</text>
+    <text x="1010" y="275" fill="#334155">bottleneck_insights, roi</text>
+
+    <rect x="650" y="420" width="230" height="130" rx="24" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="690" y="462" font-weight="800">Bottleneck Engine</text>
+    <text x="690" y="492" fill="#64748b">Delay scoring</text>
+    <text x="690" y="517" fill="#64748b">Automation readiness</text>
+
+    <rect x="340" y="420" width="230" height="130" rx="24" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="380" y="462" font-weight="800">Decision Screens</text>
+    <text x="380" y="492" fill="#64748b">Digital twin</text>
+    <text x="380" y="517" fill="#64748b">Recommendations + ROI</text>
+  </g>
+
+  <g stroke="#2563eb" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <path d="M270 230 L340 230"/>
+    <path d="M570 230 L650 230"/>
+    <path d="M880 230 L970 230"/>
+    <path d="M1100 310 C1100 420 920 485 880 485"/>
+    <path d="M650 485 L570 485"/>
+    <path d="M455 420 L455 300"/>
+  </g>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#2563eb" />
+    </marker>
+  </defs>
+</svg>
