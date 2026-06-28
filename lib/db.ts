@@ -1,5 +1,8 @@
 import { Pool } from 'pg';
 import type { PoolClient } from 'pg';
+import { Signer } from '@aws-sdk/rds-signer';
+import { attachDatabasePool } from '@vercel/functions';
+import { awsCredentialsProvider } from '@vercel/functions/oidc';
 import { buildInsightsFromEvents, buildRoiScenario, calculateAutomationReadiness, parseCsvMovementEvents } from './analytics';
 import { demoMetrics, demoSnapshot } from './demo-data';
 import type { BottleneckInsight, DashboardMetrics, FacilitySnapshot, MovementEvent, RoiScenario, Zone } from './types';
@@ -11,22 +14,59 @@ declare global {
 
 const connectionString = process.env.DATABASE_URL;
 
+function hasAuroraOidcConfig(): boolean {
+  return Boolean(
+    process.env.PGHOST &&
+      process.env.PGPORT &&
+      process.env.PGUSER &&
+      process.env.PGDATABASE &&
+      process.env.AWS_REGION &&
+      process.env.AWS_ROLE_ARN
+  );
+}
+
 export function hasDatabase(): boolean {
-  return Boolean(connectionString);
+  return Boolean(connectionString) || hasAuroraOidcConfig();
 }
 
 function getPool(): Pool {
-  if (!connectionString) {
-    throw new Error('DATABASE_URL is not configured. Add Aurora PostgreSQL connection string to Vercel environment variables.');
+  if (!hasDatabase()) {
+    throw new Error('No database connection is configured. Add DATABASE_URL or connect the Vercel AWS Aurora PostgreSQL integration to this project.');
   }
 
   if (!global.__spineopsPool) {
-    global.__spineopsPool = new Pool({
-      connectionString,
-      max: 4,
-      idleTimeoutMillis: 30000,
-      ssl: connectionString.includes('sslmode=disable') ? false : { rejectUnauthorized: false }
-    });
+    if (connectionString) {
+      global.__spineopsPool = new Pool({
+        connectionString,
+        max: 4,
+        idleTimeoutMillis: 30000,
+        ssl: connectionString.includes('sslmode=disable') ? false : { rejectUnauthorized: false }
+      });
+    } else {
+      const signer = new Signer({
+        hostname: process.env.PGHOST!,
+        port: Number(process.env.PGPORT),
+        username: process.env.PGUSER!,
+        region: process.env.AWS_REGION!,
+        credentials: awsCredentialsProvider({
+          roleArn: process.env.AWS_ROLE_ARN!,
+          clientConfig: { region: process.env.AWS_REGION! }
+        })
+      });
+
+      global.__spineopsPool = new Pool({
+        host: process.env.PGHOST!,
+        port: Number(process.env.PGPORT),
+        user: process.env.PGUSER!,
+        database: process.env.PGDATABASE || 'postgres',
+        password: () => signer.getAuthToken(),
+        max: 4,
+        idleTimeoutMillis: 30000,
+        ssl: { rejectUnauthorized: false }
+      });
+    }
+
+    attachDatabasePool(global.__spineopsPool);
   }
 
   return global.__spineopsPool;
